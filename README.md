@@ -11,6 +11,16 @@ All four are experimental, and most of them can't be used yet. See each reposito
 
 [README in Traditional Chinese](docs/README.zh-TW.md)
 
+## Get the source for all addons
+
+`addons/` links to the four repositories as Git submodules. Each link is pinned to one commit, so it can be behind the addon's own `main` branch.
+
+```
+git clone --recurse-submodules https://github.com/UnpxreTW/Astrolabe.git
+```
+
+GitHub's **Download ZIP** leaves the submodule folders empty. To download a single addon, use its own repository.
+
 ## License
 
 [Apache-2.0](LICENSE)

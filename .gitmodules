@@ -1,0 +1,12 @@
+[submodule "addons/Rigel"]
+	path = addons/Rigel
+	url = https://github.com/UnpxreTW/Rigel.git
+[submodule "addons/Deneb"]
+	path = addons/Deneb
+	url = https://github.com/UnpxreTW/Deneb.git
+[submodule "addons/Pherkad"]
+	path = addons/Pherkad
+	url = https://github.com/UnpxreTW/Pherkad.git
+[submodule "addons/Yildun"]
+	path = addons/Yildun
+	url = https://github.com/UnpxreTW/Yildun.git

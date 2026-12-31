@@ -9,6 +9,16 @@
 
 四個插件都還在實驗階段，多數還不能使用；目前的狀態請看各自的倉庫。
 
+## 取得所有插件的原始碼
+
+`addons/` 以 Git 子模組連到四個插件的倉庫。每個連結都固定在某一個提交，內容可能比插件自己的 `main` 分支舊。
+
+```
+git clone --recurse-submodules https://github.com/UnpxreTW/Astrolabe.git
+```
+
+GitHub 的 **Download ZIP** 不含子模組的內容，解壓縮後，子模組的資料夾是空的。只想下載其中一個插件，請到它自己的倉庫。
+
 ## 授權
 
 Apache-2.0，見 `LICENSE` 與 `LICENSES/`（REUSE 佈局）。
