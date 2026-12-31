@@ -1,0 +1,20 @@
+# REUSE 設定：涵蓋本資料夾裡無法掛 inline SPDX header 的檔。
+version = 1
+
+[[annotations]]
+path = [
+	".gitattributes",
+	".gitignore",
+	"README.md",
+	"testdata/**/*.json",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# 插件圖示是自行繪製的。連線的方向依公開專案 ofrohn/d3-celestial（BSD-3-Clause）的星表座標計算；本倉庫沒有收錄該星表。
+[[annotations]]
+path = ["testdata/**/*.svg"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
+SPDX-License-Identifier = "Apache-2.0"
