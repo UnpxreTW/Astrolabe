@@ -17,7 +17,7 @@
 git clone --recurse-submodules https://github.com/UnpxreTW/Astrolabe.git
 ```
 
-GitHub 的 **Download ZIP** 不含子模組的內容，解開後這些資料夾是空的。只想下載其中一個插件，請到它自己的倉庫。
+GitHub 的 **Download ZIP** 不含子模組的內容，解壓縮後，子模組的資料夾是空的。只想下載其中一個插件，請到它自己的倉庫。
 
 ## 授權
 
