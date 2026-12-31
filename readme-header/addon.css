@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW) */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 寬窄以面板寬 600px 分界；圖高由 build.py 以 --h 給。改字級或間距時，build.py 的 height() 要一起改。 */
+.light{color-scheme:light;--panel:#f5f1e8;--rim:#cdbf9f;--name:#6b4710;--text:#2b2418;--soft:#665c4b}
+.dark{color-scheme:dark;--panel:#14171d;--rim:#3a3428;--name:#f0e2c0;--text:#d9dbde;--soft:#a3a9b2}
+*{box-sizing:border-box;margin:0;padding:0}
+.page{width:100%;height:var(--h);font-family:-apple-system,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page:lang(zh){font-family:-apple-system,system-ui,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif}
+/* 切角面板：外層是邊線色，往內 1px 疊面板色 */
+.box{--k:14px;--cut:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% var(--k),100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,var(--k) 100%,0 calc(100% - var(--k)),0 var(--k));container-type:inline-size;position:relative;overflow:hidden;height:var(--h);background:var(--rim);clip-path:var(--cut)}
+.box:before{content:"";position:absolute;inset:1px;background:var(--panel);clip-path:var(--cut)}
+.in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;height:100%;padding:16px}
+.icon{display:block;width:64px;height:64px;margin-inline-end:12px}
+.label{font-size:14px;line-height:20px;font-weight:600;color:var(--soft)}
+.name{font-size:32px;line-height:36px;font-weight:700;letter-spacing:-.01em;color:var(--name)}
+.summary{font-size:16px;line-height:22px;font-weight:600;color:var(--text);text-wrap:balance}
+.feature,.support{font-size:16px;line-height:22px;font-weight:400;color:var(--soft);text-wrap:pretty}
+@container(min-width:430px){.icon{width:80px;height:80px;margin-inline-end:16px}}
+@container(max-width:599.9px){.icon{grid-row:1/span 2;align-self:center}.label,.name{grid-column:2}.label{align-self:end}.name{align-self:start}.summary,.feature,.support{grid-column:1/-1}.summary{margin-top:12px}}
+@container(max-width:299.9px){.in{padding:12px}.summary{margin-top:8px}}
+@container(min-width:600px){.in{padding-block:32px;padding-inline:32px 16px;grid-template-rows:1fr repeat(5,auto) 1fr}.icon{width:176px;height:176px;margin-inline-end:24px;grid-row:1/-1;align-self:center}.label,.name,.summary,.feature,.support{grid-column:2}.label{grid-row:2}.name{grid-row:3}.summary{grid-row:4;margin-top:16px}.feature{grid-row:5}.support{grid-row:6}.summary,.feature,.support{line-height:24px}}
+/* Chrome 的語言判斷：.probe 是兩顆瀏覽器內建按鈕，字短（中文）就和 .pick 同一行、露出中文；字長會把 .pick 擠到第二行、露出英文 */
+.view{position:relative;width:100%;height:var(--h);overflow:hidden}
+.flow{display:flex;flex-wrap:wrap;align-content:flex-start;width:8.6em;font:20px monospace}
+.probe{flex:none;height:var(--h);white-space:nowrap;visibility:hidden}
+.probe input{all:unset;font:20px monospace;letter-spacing:1em}
+.pick{flex:none;width:1px;height:var(--h)}
+.pick>.page{position:absolute;left:0}
+.pick>.page+.page{margin-top:calc(-1*var(--h))}
