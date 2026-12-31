@@ -1,0 +1,2 @@
+# --check 逐位元組比對圖檔，換行要固定
+*.svg text eol=lf

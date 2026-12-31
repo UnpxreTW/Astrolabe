@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+# SPDX-License-Identifier: Apache-2.0
+
+name: README header
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # 本倉庫為 SHA-256 物件格式；actions/checkout 自 v6.0.3 起支援（v4／v5 取不到 SHA-256 commit）。
+      - uses: actions/checkout@v7
+      - name: 測試
+        run: python3 -m unittest discover -v -s readme-header
+      - name: 檢查測試資料的圖是不是最新的
+        run: |
+          for folder in readme-header/testdata/*/; do
+            python3 readme-header/build.py "$(basename "$folder")" "$folder" --check
+          done
